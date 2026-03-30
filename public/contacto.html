@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body style="background-color:#f6f6f6;">
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <input type="search" id="busqueda" placeholder="Buscar libro...">
+            <a href="/index.html" class="nav-link"> Inicio </a>
+            <a href="/sobrenosotros.html" class="nav-link active" aria-current="page"> Sobre Nosotros</a>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <div class="form-container">
+        <a href="/sobrenosotros.html" class="contacto-cerrar" aria-label="Cerrar formulario">&times;</a>
+        <img src="/images/libros.png">
+        <div class="form-box">
+            <h2> ¿Quieres mandarnos un mensaje? ¡Escribelo aquí abajo!</h2>
+            <form id="contactoForm" action="/enviar-mensaje" method="POST">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+    
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" required>
+    
+                <label for="telefono">Número Telefónico</label>
+                <input type="text" id="telefono" name="telefono" required>
+    
+                <label for="asunto">Asunto</label>
+                <input type="text" id="asunto" name="asunto" required>
+    
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+    
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('contactoForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const telefono = document.getElementById('telefono').value;
+            const asunto = document.getElementById('asunto').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            fetch('/contacto', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, correo, telefono, asunto, mensaje })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.success || data.mensaje) {
+                        alert("Mensaje enviado correctamente.");
+                        document.getElementById('contactoForm').reset();
+                    } else {
+                        alert("Ocurrió un error al enviar el mensaje.");
+                    }
+                });
+        });
+    </script>
+</body>
+
+
+</html>

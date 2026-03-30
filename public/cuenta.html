@@ -1,0 +1,154 @@
+<script>
+    window.addEventListener('DOMContentLoaded', async () => {
+        const res = await fetch('/sesion-activa');
+        const data = await res.json();
+
+        if (!data.loggedIn || data.role !== 'usuario') {
+            alert('Acceso no autorizado. Inicia sesión.');
+            window.location.href = '/login.html';
+        }
+    });
+</script>
+
+
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body style="background-color:#f6f6f6;">
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <input type="search" id="busqueda" placeholder="Buscar libro...">
+            <a href="/index.html" class="nav-link active" aria-current="page"> Inicio </a>
+            <a href="/sobrenosotros.html" class="nav-link"> Sobre Nosotros</a>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <div class=usuario>
+        <div class="contenido-cuenta">
+            <img id="imagenUsuario" src="/images/usuario.png" alt="Usuario" width="200">
+            <div class="info-usuario">
+                <h1 id="saludoUsuario">¡Bienvenid@ a Ártico!</h1>
+            </div>
+        <div class="Ventas">
+            <h1>Tus préstamos</h1>
+            <table id="tablaVentas">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Libro</th>
+                        <th>Cantidad</th>
+                        <th>Fecha de préstamo</th>
+                        <th>Fecha de devolución</th>
+                        <th> PDF </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las ventas se insertan aquí -->
+                </tbody>
+            </table>
+            </div>
+
+        <div class="cerrarsesion">
+            <button id="btncerrar">Cerrar sesión</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btncerrar').addEventListener('click', async () => {
+        const res = await fetch('/cerrar_sesion', { method: 'POST' });
+        const data = await res.json();
+
+        if (data.success) {
+            alert('Sesión cerrada correctamente');
+            window.location.href = '/login.html';
+        }
+    });
+
+    // Al cargar la página, obtenemos la sesión y los préstamos del usuario activo
+    window.addEventListener('DOMContentLoaded', async () => {
+        const res = await fetch('/sesion-activa');
+            const data = await res.json();
+
+            if (!data.loggedIn || data.role !== 'usuario') {
+                alert('Acceso no autorizado. Inicia sesión.');
+            window.location.href = '/login.html';
+        } else {
+                cargarPrestamosUsuario();
+        }
+    });
+
+            async function cargarPrestamosUsuario() {
+        try {
+            const res = await fetch('/mis-prestamos'); // ruta nueva
+            const prestamos = await res.json();
+            mostrarPrestamos(prestamos);
+        } catch (error) {
+                console.error('Error al cargar préstamos:', error);
+        }
+    }
+
+    function mostrarPrestamos(lista) {
+            const tbody = document.querySelector("#tablaVentas tbody");
+            tbody.innerHTML = "";
+            lista.forEach(p => {
+                const fila = `
+            <tr>
+                <td>${p.idprestamo}</td>
+                <td>${p.titulo}</td>
+                <td>${p.cantidad}</td>
+                <td>${new Date(p.fecha_prestamo).toLocaleDateString()}</td>
+                <td>${p.fecha_devolucion ? new Date(p.fecha_devolucion).toLocaleDateString() : 'Pendiente'}</td>
+                <td><button onclick="descargarPDF(${p.idprestamo})">Descargar PDF</button></td>
+            </tr>
+        `;
+                tbody.innerHTML += fila;
+            });
+        }
+
+        async function descargarPDF(id) {
+            const res = await fetch(`/prestamo/${id}/pdf`);
+
+            if (res.status === 403) {
+                alert('¡Tu préstamo ya venció! Realiza un nuevo préstamo para acceder a él.');
+                return;
+            }
+
+            if (res.ok) {
+                // Si todo bien, abre el PDF
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank');
+            } else {
+                alert('Error al generar el comprobante.');
+            }
+        }
+
+    </script>
+</body>
+</html>
+<footer>
+    <h6> © 2025 Biblioteca virtual. Todos los derechos reservados.</h6>
+</footer>
+
+</html>

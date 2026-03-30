@@ -1,0 +1,125 @@
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body class="admin-layout" style="background-color: #f6f6f6;">
+    <!-- Header administrativo -->
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <!-- Panel de préstamos: filtros + tabla + exportación -->
+    <div class="prestamos">
+        <h1>Panel de Préstamos</h1>
+
+        <div class="acciones">
+            <label>Desde: <input type="date" id="fechaInicio"></label>
+            <label>Hasta: <input type="date" id="fechaFin"></label>
+            <label>Libro: <input type="text" id="nombreLibro" placeholder="Buscar por título del libro"></label>
+            <button onclick="filtrarPrestamos()">Filtrar</button>
+            <button onclick="cargarPrestamos()">Ver todos</button>
+            <button onclick="exportarCSV()">Exportar CSV</button>
+        </div>
+
+        <table id="tablaPrestamos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Libro</th>
+                    <th>Usuario</th>
+                    <th>Cantidad</th>
+                    <th>Fecha Préstamo</th>
+                    <th>Fecha Devolución</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Préstamos insertados aquí -->
+            </tbody>
+        </table>
+    </div>
+</body>
+    <script>
+        // Script del panel: carga, filtra, renderiza y exporta préstamos.
+        async function cargarPrestamos() {
+            const res = await fetch('/prestamos');
+            const datos = await res.json();
+            mostrarPrestamos(datos);
+        }
+
+        async function filtrarPrestamos() {
+            const fechaInicio = document.getElementById('fechaInicio').value;
+            const fechaFin = document.getElementById('fechaFin').value;
+            const titulo = document.getElementById('nombreLibro').value;
+
+            const params = new URLSearchParams();
+            if (fechaInicio && fechaFin) {
+                params.append('fecha_inicio', fechaInicio);
+                params.append('fecha_fin', fechaFin);
+            }
+            if (titulo) {
+                params.append('titulo', titulo);
+            }
+
+            const res = await fetch(`/prestamos/filtro?${params.toString()}`);
+            const datos = await res.json();
+            mostrarPrestamos(datos);
+        }
+
+        function mostrarPrestamos(prestamos) {
+            const tbody = document.querySelector("#tablaPrestamos tbody");
+            tbody.innerHTML = "";
+            prestamos.forEach(p => {
+                const fila = `
+                    <tr>
+                        <td>${p.idprestamo}</td>
+                        <td>${p.libro}</td>
+                        <td>${p.usuario}</td>
+                        <td>${p.cantidad}</td>
+                        <td>${new Date(p.fecha_prestamo).toLocaleDateString()}</td>
+                        <td>${p.fecha_devolucion ? new Date(p.fecha_devolucion).toLocaleDateString() : 'No devuelto'}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += fila;
+            });
+        }
+
+        function exportarCSV() {
+            window.location.href = '/prestamos/exportar';
+        }
+
+        // Verificar sesión antes de cargar
+        window.addEventListener('DOMContentLoaded', async () => {
+            const res = await fetch('/sesion-activa');
+            const data = await res.json();
+
+            if (!data.loggedIn || data.role !== 'admin') {
+                alert('Acceso no autorizado. Inicia sesión.');
+                window.location.href = '/login.html';
+            } else {
+                cargarPrestamos();
+            }
+        });
+    </script>
+
+</html>
+

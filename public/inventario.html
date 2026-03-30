@@ -1,0 +1,184 @@
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body class="admin-layout" style="background-color:#f6f6f6;">
+    <!-- Header administrativo -->
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <!-- Inventario editable: permite filtrar por stock y operar sobre libros -->
+    <div class="inventario">
+        <h1> Inventario de libros </h1>
+        
+        <div class="filtro-stock">
+            <label for="filtro-stock">Stock menor o igual a:</label>
+            <input type="number" id="filtro-stock" placeholder="Ej: 5" min="0">
+            <button onclick="filtrarStock()">Filtrar</button>
+            <button onclick="limpiarFiltroStock()">Limpiar</button>
+        </div>
+        
+        
+        <table border="1" style="width: 80%; margin: 0 auto; background-color: white; text-align: center;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titulo</th>
+                    <th>Autor</th>
+                    <th>Código ISBN</th>
+                    <th>Stock</th>
+                    <th>Acciones</th> 
+                </tr>
+            </thead>    
+            <tbody id="tabla-libro">
+                <!-- Aquí se cargan los libros -->
+            </tbody>
+        </table>
+        </div>
+
+        
+        <script>
+            // Script de inventario: listado, filtro, edición en línea y eliminación.
+            let librosCargados = [];
+
+            function renderizarLibros(libros) {
+                const tabla = document.getElementById('tabla-libro');
+
+                if (!Array.isArray(libros) || libros.length === 0) {
+                    tabla.innerHTML = '<tr><td colspan="6">No hay libros para mostrar</td></tr>';
+                    return;
+                }
+
+                tabla.innerHTML = libros.map(l => `
+                <tr>
+                    <td>${l.idlibro}</td>
+                    <td contenteditable="true" data-campo="titulo">${l.titulo}</td>
+                    <td contenteditable="true" data-campo="autor">${l.autor}</td>
+                    <td contenteditable="true" data-campo="codigo">${l.codigo}</td>
+                    <td contenteditable="true" data-campo="stock">${l.stock}</td>
+                    <td>
+                        <button onclick="guardarEdicion(${l.idlibro}, this)">Guardar</button>
+                        <button onclick="eliminarProducto(${l.idlibro}, this)">Eliminar</button>
+                    </td>
+                </tr>
+                `).join('');
+            }
+
+            async function cargarlibro() {
+                try {
+                    const res = await fetch('/api/libros');
+                    librosCargados = await res.json();
+                    renderizarLibros(librosCargados);
+                } catch (error) {
+                    console.error('Error al cargar libros:', error);
+                    document.getElementById('tabla-libro').innerHTML = '<tr><td colspan="6">Error al cargar libro</td></tr>';
+                }
+            }
+
+            function obtenerLimiteStock() {
+                const valor = document.getElementById('filtro-stock').value.trim();
+                if (valor === '') {
+                    return null;
+                }
+
+                const limite = Number.parseInt(valor, 10);
+                return Number.isNaN(limite) ? null : limite;
+            }
+
+            function aplicarFiltroStock() {
+                const limite = obtenerLimiteStock();
+
+                if (limite === null) {
+                    renderizarLibros(librosCargados);
+                    return;
+                }
+
+                const librosFiltrados = librosCargados.filter(libro => Number.parseInt(libro.stock, 10) <= limite);
+                renderizarLibros(librosFiltrados);
+            }
+
+            function filtrarStock() {
+                aplicarFiltroStock();
+            }
+
+            function limpiarFiltroStock() {
+                document.getElementById('filtro-stock').value = '';
+                renderizarLibros(librosCargados);
+            }
+
+            document.getElementById('filtro-stock').addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    aplicarFiltroStock();
+                }
+            });
+
+            cargarlibro();
+        
+                async function guardarEdicion(id, boton) {
+                    const fila = boton.closest('tr');
+                    const titulo = fila.children[1].innerText.trim();
+                    const autor = fila.children[2].innerText.trim();
+                    const codigo = fila.children[3].innerText.trim();
+                    const stock = parseInt(fila.children[4].innerText.trim(), 10);
+
+                    const data = { titulo, autor, codigo, stock };
+
+                    try {
+                        const res = await fetch(`/api/libro/${id}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        const respuesta = await res.json();
+                        librosCargados = librosCargados.map(libro => libro.idlibro === id ? { ...libro, ...data } : libro);
+                        aplicarFiltroStock();
+                        alert(respuesta.mensaje || 'Libro actualizado');
+                    } catch (err) {
+                        console.error('Error al editar:', err);
+                        alert('Error al editar libro');
+                    }
+                }
+
+        
+        
+                async function eliminarProducto(id, boton) {
+                    if (!confirm('¿Eliminar este producto?')) return;
+        
+                    try {
+                        const res = await fetch(`/api/libro/${id}`, { method: 'DELETE' });
+                        const respuesta = await res.json();
+                        librosCargados = librosCargados.filter(libro => libro.idlibro !== id);
+                        aplicarFiltroStock();
+                        alert(respuesta.mensaje || 'Producto eliminado');
+                    } catch (err) {
+                        console.error('Error al eliminar:', err);
+                        alert('Error al eliminar producto');
+                    }
+                }
+
+        </script>
+</body>
+</html>
+

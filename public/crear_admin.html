@@ -1,0 +1,89 @@
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+<body class="admin-layout" style="background-color:#f6f6f6;">
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+    <div class="form-section">
+        <h2>Registrar Administrador</h2>
+        <form id="formRegistro">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+
+            <label for="correo">Correo electrónico</label>
+            <input type="correo" id="correo" placeholder="ejemplo@correo.com" required>
+
+            <label for="palabraseguridad">Palabra de seguridad:</label>
+            <input type="text" id="palabraseguridad" placeholder="********" required />
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" placeholder="********" required minlength="6">
+
+            <label for="telefono">Número de teléfono</label>
+            <input type="phone" id="telefono" placeholder="+56912345678" required maxlength="12">
+
+            <button type="submit">Crear cuenta</button>
+
+        </form>
+    </div>
+    </div>
+    </div>
+
+
+    <script>
+        document.getElementById('formRegistro').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const contrasena = document.getElementById('contrasena').value;
+            const palabra = document.getElementById('palabraseguridad').value;
+            const telefono = document.getElementById('telefono').value;
+            const role = 'admin';
+
+            const res = await fetch('/registro', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, correo, contrasena, palabra, telefono, role })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                alert('Registro exitoso. Puedes iniciar sesión.');
+            } else {
+                alert(data.message || 'Error en el registro');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+<footer>
+    <h6> © 2025 Biblioteca virtual. Todos los derechos reservados.</h6>
+</footer>
+
+</html>
+

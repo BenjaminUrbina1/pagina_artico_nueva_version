@@ -1,0 +1,79 @@
+<script>
+    // Guardia de acceso temprana: evita que usuarios no admin vean el menú.
+    window.addEventListener('DOMContentLoaded', async () => {
+        const res = await fetch('/sesion-activa');
+        const data = await res.json();
+
+        if (!data.loggedIn || data.role !== 'admin') {
+            alert('Acceso no autorizado. Inicia sesión.');
+            window.location.href = '/login.html';
+        }
+    });
+</script>
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body class="admin-layout" style="background-image: url('/images/Fondo.png')">
+    <!-- Header del panel admin -->
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <a href="/administrador.html" class="nav-link active" aria-current="page" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <!-- Hub de navegación para tareas administrativas -->
+    <div class="menu-admin">
+        <h1>Menú de Administración</h1>
+        <div class="admin-buttons">
+            <button onclick="location.href='/crear_admin.html'">Crear nuevo administrador</button>
+            <button onclick="location.href='/agregarlibro.html'">Agregar Libro</button>
+            <button onclick="location.href='/inventario.html'">Listado Productos</button>
+            <button onclick="location.href='/usuarios.html'">Listado Usuarios</button>
+            <button onclick="location.href='/prestamos.html'">Revisión Préstamos</button>
+        </div>
+        <div class="cerrarsesion">
+            <button id="btncerrar">Cerrar sesión</button>
+        </div>
+    </div>
+
+    
+ <script>
+     // Cierre de sesión desde el panel admin.
+        document.getElementById('btncerrar').addEventListener('click', async () => {
+            const res = await fetch('/cerrar_sesion', { method: 'POST' });
+            const data = await res.json();
+
+            if (data.success) {
+                alert('Sesión cerrada correctamente');
+                window.location.href = '/administrador.html';
+            }
+        });
+
+
+    </script>
+    </body>
+    <footer>
+        <h6> © 2025 Biblioteca virtual. Todos los derechos reservados.</h6>
+    </footer>
+    
+</html>
+

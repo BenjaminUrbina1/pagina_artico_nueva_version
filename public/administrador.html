@@ -1,0 +1,167 @@
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body class="admin-layout" style="background-image: url('/images/Fondo.png')">
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <a href="/index.html" class="nav-link"> Inicio </a>
+            <a href="/sobrenosotros.html" class="nav-link"> Sobre Nosotros</a>
+            <a href="/administrador.html" class="nav-link active" aria-current="page" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+
+    <div class="login">
+        <div class="login-container">
+            <div class="form-section">
+                <h2>Acceso colaborador Ártico</h2>
+                <form id="formAdministrador">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="text" id="correo" placeholder="correo.electronico@gmail.com" required minlength="6">
+
+                    <label for="palabraseguridad">Palabra de seguridad:</label>
+                    <input type="text" id="palabraseguridad" placeholder="********" required />
+
+                    <label for="passwd">Contraseña</label>
+                    <input type="password" id="password" placeholder="********" required>
+
+                    <a href="#" id="forgot-password-link-admin" class="forgot-password">¿Olvidaste tu contraseña?</a>
+
+                    <button type="submit">Inicia sesión</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de recuperación de contraseña -->
+    <div class="modal-backdrop" id="recovery-modal-admin">
+        <div class="modal">
+            <h3>Recuperar Contraseña</h3>
+            <p>Ingresa tu correo electrónico para recibir instrucciones de recuperación</p>
+            <form id="recovery-form-admin">
+                <label for="recovery-email-admin">Correo Electrónico</label>
+                <input type="email" id="recovery-email-admin" placeholder="tu@correo.com" required>
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-btn" id="cancel-recovery-admin">Cancelar</button>
+                    <button type="submit">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal de recuperación de contraseña
+        const forgotLinkAdmin = document.getElementById('forgot-password-link-admin');
+        const recoveryModalAdmin = document.getElementById('recovery-modal-admin');
+        const cancelBtnAdmin = document.getElementById('cancel-recovery-admin');
+        const recoveryFormAdmin = document.getElementById('recovery-form-admin');
+
+        forgotLinkAdmin.addEventListener('click', (e) => {
+            e.preventDefault();
+            recoveryModalAdmin.classList.add('active');
+        });
+
+        cancelBtnAdmin.addEventListener('click', () => {
+            recoveryModalAdmin.classList.remove('active');
+        });
+
+        recoveryModalAdmin.addEventListener('click', (e) => {
+            if (e.target === recoveryModalAdmin) {
+                recoveryModalAdmin.classList.remove('active');
+            }
+        });
+
+        recoveryFormAdmin.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const correo = document.getElementById('recovery-email-admin').value;
+
+            try {
+                const res = await fetch('/recuperar-contrasena', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ correo })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('Se ha enviado un enlace de recuperación a tu correo.');
+                    recoveryModalAdmin.classList.remove('active');
+                    recoveryFormAdmin.reset();
+                } else {
+                    alert(data.message || 'Error al procesar la solicitud');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al enviar la solicitud');
+            }
+        });
+
+        // Verifica si ya hay una sesión activa al cargar la página
+        window.addEventListener('DOMContentLoaded', async () => {
+            const res = await fetch('/sesion-activa');
+            const data = await res.json();
+
+            if (data.loggedIn) {
+                // Redirige automáticamente según el rol
+                if (data.role === 'admin') {
+                    window.location.href = '/menuadmin.html';
+                }
+            }
+        });
+
+        document.getElementById('formAdministrador').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const correo = document.getElementById('correo').value;
+            const palabraseguridad = document.getElementById('palabraseguridad').value;
+            const contrasena = document.getElementById('password').value;
+
+            const res = await fetch('/loginAdmin', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ correo, palabraseguridad, contrasena })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.message || 'Error al iniciar sesión');
+            }
+        });
+
+
+
+    </script>
+
+</body>
+
+<footer>
+    <h6> © 2025 Biblioteca virtual. Todos los derechos reservados.</h6>
+</footer>
+
+</html>
+
+

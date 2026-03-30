@@ -1,0 +1,112 @@
+<!DOCTYPE HTML>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Resultados de Búsqueda - Ártico</title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body style="background-color:#f6f6f6;">
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <input type="search" id="busqueda" placeholder="Buscar libro...">
+            <a href="/index.html" class="nav-link"> Inicio </a>
+            <a href="/sobrenosotros.html" class="nav-link"> Sobre Nosotros</a>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <section style="padding: 50px; text-align: center;">
+        <h1>Resultados de búsqueda para: <span id="termino-busqueda"></span></h1>
+        <div class="card-wrap" id="libros-container">
+            <!-- Los libros se cargarán aquí -->
+        </div>
+    </section>
+
+    <script>
+        function obtenerParametroBusqueda() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('q') || '';
+        }
+
+        async function buscarLibros() {
+            const termino = obtenerParametroBusqueda();
+            
+            if (!termino.trim()) {
+                document.getElementById('libros-container').innerHTML = 
+                    '<p style="text-align: center; width: 100%;">Por favor, ingresa un término de búsqueda</p>';
+                return;
+            }
+
+            document.getElementById('termino-busqueda').textContent = termino;
+
+            try {
+                const response = await fetch(`/api/buscar?q=${encodeURIComponent(termino)}`);
+                const libros = await response.json();
+                
+                const container = document.getElementById('libros-container');
+                
+                if (libros.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; width: 100%;">No se encontraron libros</p>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                
+                libros.forEach(libro => {
+                    const portada = libro.portada || '/images/libros.png';
+                    
+                    const card = `
+                        <article class="card">
+                            <header class="header-card">
+                                <img src="${portada}" alt="${libro.titulo}">
+                            </header>
+                            <div class="footer-card">
+                                <div class="text-card">
+                                    <h3>${libro.titulo}</h3>
+                                    <p style="font-size: 0.9em; color: #666;">Por ${libro.autor}</p>
+                                    <button onclick="verDetalles(${libro.idlibro})">Ver</button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                    
+                    container.innerHTML += card;
+                });
+                
+            } catch (error) {
+                console.error('Error al buscar libros:', error);
+                document.getElementById('libros-container').innerHTML = 
+                    '<p style="text-align: center; width: 100%;">Error al buscar libros</p>';
+            }
+        }
+
+        function verDetalles(idlibro) {
+            window.location.href = `/detalle-libro.html?id=${idlibro}`;
+        }
+
+        // Cargar resultados al cargar la página
+        document.addEventListener('DOMContentLoaded', buscarLibros);
+    </script>
+</body>
+
+<footer>
+    <h6> © 2025 Biblioteca virtual. Todos los derechos reservados.</h6>
+</footer>
+
+</html>
+

@@ -1,0 +1,1116 @@
+/* Inicio del sector del header y del menú de navegación */
+header {
+    background-color: #B0C4DE;
+    color: white;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+header nav {
+    flex: 1 !important;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+}
+
+nav h2 {
+    font-family: "Libre Franklin", sans-serif;
+    color: white;
+    font-size: medium;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding-right: 10px;
+    font-size: medium;
+}
+
+nav input{
+    width: 600px;
+    height: 40px;
+    margin-right: auto;
+    border-radius: 10px;
+    border-color:#ccc;
+    position: relative;
+    display: block;
+}
+
+/* Empuja los links a la derecha y deja logo + buscador a la izquierda */
+nav a.nav-link:first-of-type {
+    margin-left: auto;
+}
+
+/* Layout especial para páginas de administración: links a la izquierda y logo a la derecha */
+body.admin-layout header {
+    justify-content: space-between;
+}
+
+body.admin-layout header nav {
+    flex: 0 0 auto !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    gap: 16px;
+}
+
+body.admin-layout header .Logo {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body.admin-layout nav a.nav-link:first-of-type {
+    margin-left: 0 !important;
+}
+
+.buscar-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.buscar-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 600px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: -10px;
+}
+
+.buscar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.buscar-portada {
+    width: 38px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.buscar-texto {
+    min-width: 0;
+}
+
+.buscar-item:hover {
+    background-color: #f0f0f0;
+}
+
+.buscar-item strong {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.buscar-item small {
+    display: block;
+    color: #666;
+    font-size: 12px;
+}
+
+a {
+    text-decoration: none;
+}
+
+header a {
+    color: white;
+}
+
+.Logo {
+    display: flex;
+    align-items: center;
+}
+
+.Logo img {
+    height: 80px;
+    width: 150px;
+}
+
+/* Fin del sector del header y del menú de navegación */
+
+/* Inicio sector body y otros*/
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+li {
+    list-style-type: none;
+}
+
+/* Fin sector body*/
+
+/* Inicio sector carrusel de index.html*/
+.container {
+    padding: 50px;
+    padding-bottom: 100px;
+
+}
+
+.slider-wrapper {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.slider {
+    display: flex;
+    aspect-ratio: 150/40;
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    box-shadow: 0 1.5rem 3rem -0.75rem hsla(0, 0%, 0%, 0.25);
+    border-radius: 0.5rem;
+}
+
+.slider img {
+    flex: 1 0 100%;
+    scroll-snap-align: start;
+    object-fit: cover;
+}
+
+.slider-nav {
+    display: auto;
+    column-gap: 5px;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.slider-nav a {
+    border-radius: 50%;
+    background-color: #fff;
+    opacity: 0.60;
+    display: inline-block;
+    transition: slider 30s ease-in-out;
+    padding: 7px;
+}
+
+.slider-nav a:hover {
+    opacity: 1;
+}
+
+/* Fin sector carrusel de index.html*/
+
+/* Inicio sector de nuevos productos de index.html (banner división)*/
+
+.Franja {
+    background-color: #4682B4;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding: -150%;
+}
+
+.Franja h2 {
+    font-size: 60px;
+    font-family: "Libre Franklin", sans-serif;
+    color: white;
+    font-weight: 600;
+    font-style:oblique;
+}
+
+/* Fin sector de nuevos productos de index.html (banner división)*/
+
+/* Botón ver más */
+
+.button-more {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.more {
+    margin-top: 20px;
+    background-color: #74a4e2;
+    color: white;
+    text-align: center;
+    font-family: "Libre Franklin", sans-serif;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+}
+
+.more:hover {
+    background-color: rgb(21, 40, 145);
+}
+
+/* Inicio sector de nuevos productos de index.html (tarjetas presentación)*/
+article.card {
+    max-width: 300px;
+    width: 250px;
+    background-color: #fff;
+    border-radius: 8px;
+    margin: 1rem;
+    box-shadow: 0 0 12px #d7d7d7;
+    overflow: hidden;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+.header-card img {
+    border-radius: 8px 8px 0 0;
+    max-height: 300px;
+    height: 300px;
+    width: 230px;
+}
+
+.header-card {
+    background-color: #B0C4DE;
+    border-radius: 8px 8px 0 0;
+    max-height: 350px;
+    height: 320px;
+    width: 280px;
+}
+
+.footer-card {
+    padding: 0 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.text-card{
+    font-family: "Libre Franklin", sans-serif;
+    font-weight: 200;
+    font-style: italic;
+}
+
+.card-wrap {
+    display: grid;
+    flex-flow: wrap;
+    align-items: center;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 325px));
+}
+
+.text-card button {
+    height: 40px;
+    width: 100%;
+    background-color: #4682B4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 1rem 0;
+    /* separación arriba y abajo */
+    transition: background-color 0.3s ease;
+}
+
+.text-card button:hover {
+    background-color: #1e415d;
+}
+
+/* Fin sector de nuevos productos de index.html (tarjetas presentación)*/
+/* Inicio Footer*/
+footer {
+    background-color: #4682B4;
+    color: white;
+    text-align: left;
+    padding: 20px 12px;
+    font-size: 15px;
+    font-family: "Libre Franklin", sans-serif;
+    font-weight: 200;
+    font-style: italic;
+    margin: 0;
+    margin-top: auto;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer h6,
+footer p {
+    margin: 0;
+}
+/* Fin del Footer */
+
+/* Inicio sector (login.html) */
+.login {
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    font-family: "Libre Franklin", sans-serif;
+    font-weight: 200;
+    font-style: italic;
+}
+
+.login-container {
+    display: flex;
+    width: auto;
+    height: auto;
+    max-height: 1000px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.702);
+    position: relative;
+}
+
+
+.form-section {
+    width: 70%;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+.form-section h2 {
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #000000;
+    font-size: 0.9rem;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+form input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+.forgot-password {
+    display: block;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #4682B4;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #4682B4;
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+button:hover {
+    background-color: #183e80;
+}
+
+/* Modal para recuperación de contraseña */
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-backdrop.active {
+    display: flex;
+}
+
+.modal {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal h3 {
+    margin-top: 0;
+    color: #333;
+    font-family: "Libre Franklin", sans-serif;
+    font-size: 1.5rem;
+}
+
+.modal p {
+    color: #666;
+    font-family: "Libre Franklin", sans-serif;
+    margin-bottom: 1.5rem;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.modal-buttons button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    width: auto;
+}
+
+.modal-buttons .cancel-btn {
+    background-color: #ccc;
+    color: #333;
+}
+
+.modal-buttons .cancel-btn:hover {
+    background-color: #aaa;
+}
+
+/* Fin modal */
+
+/* Fin sector (login.html) */
+
+/* Inicio Sector (Sobre Nosotros) */
+.sobre-nosotros {
+    font-family: 'Libre Franklin', sans-serif;
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.sobre-nosotros h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.sobre-nosotros p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Fin sector sobre Nosotros */
+
+/* Inicio sector Contacto */
+.form-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.form-container img{
+    width: 105px;
+}
+
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+.form-box {
+    align-items: center;
+    position: relative;
+}
+
+.contacto-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    text-decoration: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #265378;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.contacto-cerrar:hover {
+    color: #0e2f4e;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+form button {
+    margin-top: 20px;
+    width: 100%;
+    background-color: #4682B4;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #265378;
+}
+
+/* Fin sector contacto*/
+
+/* Menú admin */
+.menu-admin {
+    text-align: center;
+    margin-top: 50px;
+    font-family: 'Libre Franklin', sans-serif;
+    align-items: center;
+    display: flexbox;
+}
+
+.menu-admin h1{
+    color: white;
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+}
+
+.menu-admin button{
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Fin admin */
+/* Inicio cuenta.html */
+.contenido-cuenta {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    text-align: left;
+    padding: 20px;
+}
+
+.contenido-cuenta img {
+    border-radius: 20px;
+    width: 200px;
+    height: auto;
+}
+
+.info-usuario h1,
+.info-usuario h3 {
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    color: rgb(0, 0, 0);
+    margin: 10px 0;
+}
+
+.Ventas{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.Ventas h1{
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 500;
+    font-style: italic;
+}
+
+#rolUsuario {
+    font-size: 1.5rem;
+}
+
+.usuario {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+
+}
+
+table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+th,
+td {
+    padding: 16px;
+    font-size: 16px;
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 500;
+    font-style: italic;
+}
+
+th {
+    background-color: #4682B4;
+    color: white;
+    font-family: 'Libre Franklin', sans-serif;
+}
+
+td {
+    border-bottom: 1px solid #ddd;
+}
+/* Fin cuenta.html */
+/* Inicio AgregarLibro.html*/
+
+/* Inicio sector (agregar.html) */
+.product {
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.702);
+    ;
+}
+
+.product h2 {
+    font-family: "Libre Franklin", sans-serif;
+}
+
+.product button {
+    color: white;
+}
+
+.product h1 {
+    font-family: "Libre Franklin", sans-serif;
+    padding-right: 150px;
+}
+
+select {
+    padding: 10px;
+    font-size: 1rem;
+    border: 0.8px solid #807e7e;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #a3a3a3bf;
+}
+
+.popup {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #28a745;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    display: none;
+    z-index: 9999;
+    animation: fadein 0.3s ease-out;
+    font-family: "Libre Franklin", sans-serif;
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.popup.error {
+    background-color: #dc3545;
+}
+/* Fin agregarlibro.html*/
+
+.inventario {
+    padding: 40px 0;
+    text-align: center;
+}
+
+table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+th,
+td {
+    padding: 16px;
+    font-size: 16px;
+}
+
+th {
+    background-color: #4682B4;
+    color: white;
+    font-family: 'Libre Franklin', sans-serif;
+}
+
+td {
+    border-bottom: 1px solid #ddd;
+}
+
+select,
+button {
+    font-family: 'Libre Franklin', sans-serif;
+}
+
+.inventario h1 {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Filtro de stock */
+.filtro-stock {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.filtro-stock label {
+    margin-right: 10px;
+    font-weight: bold;
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 16px;
+}
+
+.filtro-stock input[type="number"] {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    width: 120px;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+/* Botones del filtro */
+.filtro-stock button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: 'Libre Franklin', sans-serif;
+    border: none;
+    border-radius: 14px;
+    background-color: #4682B4;
+    color: white;
+    cursor: pointer;
+    margin: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.filtro-stock button:hover {
+    background-color: #275275;
+}
+
+/* Fin página inventario*/
+
+
+/*Ventas*/
+
+.Ventas h1 {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 36px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Espaciado general y alineación */
+
+.Ventas .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* separa los elementos */
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+/* Estilo uniforme para inputs y botones */
+
+.Ventas input[type="date"],
+.Ventas input[type="text"],
+.Ventas button {
+    font-family: 'Libre Franklin', sans-serif;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Espaciado entre etiquetas e inputs */
+
+.Ventas label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+/* Botones más parejos y separados */
+
+.Ventas button {
+    background-color: #B0C4DE;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.Ventas button:hover {
+    background-color: #697d98;
+}
+
+/* Tabla de ventas estilizada */
+#tablaPrestamos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: 'Libre Franklin', sans-serif;
+}
+
+#tablaPrestamos th,
+#tablaPrestamos td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+    background-color: white;
+    color: rgb(0, 0, 0);
+}
+
+#tablaPrestamos th {
+    background-color: #B0C4DE;
+    font-size: 18px;
+}
+
+.prestamos .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: end;
+    justify-content: center;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+.prestamos .acciones label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 400;
+    color: #1f1f1f;
+}
+
+.prestamos .acciones input[type="date"],
+.prestamos .acciones input[type="text"] {
+    font-family: 'Libre Franklin', sans-serif;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.prestamos .acciones button {
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 300;
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    background-color: #B0C4DE;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.prestamos .acciones button:hover {
+    background-color: #697d98;
+}
+
+.acciones button{
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 300;
+}
+
+.acciones label{
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 400;
+}
+
+.prestamos h1{
+    font-family: 'Libre Franklin', sans-serif;
+        font-size: 36px;
+        text-align: center;
+        margin-bottom: 20px;
+}
+
+/*Detalle libros */
+
+.detalle-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    font-family: 'Libre Franklin', sans-serif;
+}
+
+.imagen-libro {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-libro img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-libro {
+    flex: 2 1 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.info-libro h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #222;
+}
+
+.info-libro p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #555;
+}
+
+.info-libro ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.info-libro li {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    color: #333;
+}
+
+.info-libro li strong {
+    font-weight: 600;
+    color: #000;
+}
+
+/* Fin detalle libros*/
+

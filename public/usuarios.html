@@ -1,0 +1,130 @@
+<script>
+    // Guardia de acceso temprana para restringir gestión de usuarios a admin.
+    window.addEventListener('DOMContentLoaded', async () => {
+        const res = await fetch('/sesion-activa');
+        const data = await res.json();
+
+        if (!data.loggedIn || data.role !== 'admin') {
+            alert('Acceso no autorizado. Inicia sesión.');
+            window.location.href = '/login.html';
+        } else {
+            cargarUsuarios();
+        }
+    });
+</script>
+
+<!DOCTYPE HTML>
+<html lang=es>
+
+<head>
+    <meta charset="utf-8">
+    <title> Ártico </title>
+    <meta name="autor" content="Equipo Artico">
+    <meta name="descripción" content="Página web dedicada al préstamo de libros online">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+    <link rel="stylesheet" href="/estilo.css">
+    <link rel="icon" type="icon" href="/images/Icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900"
+        rel="stylesheet">
+</head>
+
+<body class="admin-layout" style="background-color:#f6f6f6;">
+    <!-- Header administrativo -->
+    <header>
+        <div class="Logo">
+            <a href="/index.html"> <img src="/images/logotipo.png" width="100" height="100"> </a>
+        </div>
+        <nav>
+            <a href="/administrador.html" class="nav-link" id="link-admin">Administrador</a>
+            <a href="/login.html" class="nav-link" id="link-login">Login</a>
+            <a href="#" class="nav-link" id="link-perfil" style="display: none;">Perfil</a>
+            <a href="#" class="nav-link" id="link-cerrar-sesion" style="display: none;">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <script src="/header-session.js"></script>
+
+    <!-- Gestión de usuarios: listado, cambio de rol y eliminación -->
+    <div class="inventario">
+        <h1>Gestión de Usuarios</h1>
+
+        <table border="1" style="width: 80%; margin: 0 auto; background-color: white; text-align: center;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-usuarios">
+            </tbody>
+        </table>
+    </div>
+    <script>
+        // Script del módulo de usuarios: renderiza tabla y ejecuta acciones CRUD básicas.
+        // No quise eliminar por inactividad porque tendría que alterar mi tabla
+        // y después cambiar el login con un query nueva y la vrd me dio flojera xd.
+        async function cargarUsuarios() {
+            try {
+                const res = await fetch('/api/usuarios');
+                const usuarios = await res.json();
+                const tabla = document.getElementById('tabla-usuarios');
+                tabla.innerHTML = '';
+
+                usuarios.forEach(user => {
+                    const fila = `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.nombre}</td>
+                            <td>${user.correo}</td>
+                            <td>
+                                <select onchange="cambiarRol(${user.id}, this.value)">
+                                    <option value="usuario" ${user.role === 'usuario' ? 'selected' : ''}>usuario</option>
+                                    <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>admin</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button onclick="eliminarUsuario(${user.id})">Eliminar</button>
+                            </td>
+                        </tr>
+                    `;
+                    tabla.innerHTML += fila;
+                });
+            } catch (error) {
+                console.error('Error al cargar usuarios:', error);
+            }
+        }
+
+        async function cambiarRol(id, nuevoRol) {
+            try {
+                const res = await fetch(`/api/usuarios/${id}/rol`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: nuevoRol })
+                });
+                const data = await res.json();
+                alert(data.mensaje || 'Rol actualizado');
+            } catch (err) {
+                console.error('Error al cambiar rol:', err);
+            }
+        }
+
+        async function eliminarUsuario(id) {
+            if (!confirm('Deseas eliminar este usuario?')) return;
+            try {
+                const res = await fetch(`/api/usuarios/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await res.json();
+                alert(data.mensaje || 'Usuario eliminado');
+                cargarUsuarios();
+            } catch (err) {
+                console.error('Error al eliminar usuario:', err);
+            }
+        }
+    </script>
+</body>
+
+</html>
+
